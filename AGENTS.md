@@ -1,5 +1,13 @@
 # Instruções do repositório
 
+## Mensagens de commit
+
+Ao criar ou renomear commits, use Conventional Commits no formato
+`tipo(escopo opcional): descrição`. Escolha o tipo pelo conteúdo da mudança:
+`feat` para funcionalidades, `fix` para correções, `docs` para documentação,
+`test` para testes, `refactor` para refatoração e `chore` para manutenção.
+Use o idioma adotado pelo repositório e siga instruções explícitas do usuário.
+
 ## Registro de experimentos
 
 Consulte [EXPERIMENTOS.md](EXPERIMENTOS.md) antes de planejar ou executar uma
