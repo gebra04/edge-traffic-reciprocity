@@ -1,0 +1,9 @@
+<routes>
+    <vType id="car" speedDev="0"/>
+    <route id="fastA" edges="startA fast endA"/>
+    <route id="fastB" edges="startB fast endB"/>
+    <vehicle id="a1" type="car" route="fastA" depart="0" departSpeed="max"/>
+    <vehicle id="b1" type="car" route="fastB" depart="0" departSpeed="max"/>
+    <vehicle id="a2" type="car" route="fastA" depart="80" departSpeed="max"/>
+    <vehicle id="b2" type="car" route="fastB" depart="80" departSpeed="max"/>
+</routes>

@@ -1,0 +1,56 @@
+version = 1
+revision = 3
+requires-python = ">=3.12"
+
+[[package]]
+name = "eclipse-sumo"
+version = "1.28.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "sumo-data" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0d/12/b37bcb407bdfe811e1a38179b4abc3142290e589104a33a8f88a3e661eb0/eclipse_sumo-1.28.0-py3-none-manylinux_2_28_x86_64.whl" },
+]
+
+[[package]]
+name = "edge-computing"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "eclipse-sumo" },
+    { name = "traci" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "eclipse-sumo", specifier = "==1.28.0" },
+    { name = "traci", specifier = "==1.28.0" },
+]
+
+[[package]]
+name = "sumo-data"
+version = "1.28.0"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/35/69/5272a2b8a88034fe2adea6869a04eb555695f257292c68593dd6226f5e01/sumo_data-1.28.0-py3-none-any.whl" },
+]
+
+[[package]]
+name = "sumolib"
+version = "1.28.0"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/97/3c/bb2ba08247793748be59bf93759d1452ed1201e6f143dc98fc51511c87d4/sumolib-1.28.0-py2.py3-none-any.whl" },
+]
+
+[[package]]
+name = "traci"
+version = "1.28.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "sumolib" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/9a/a1/a95328ff82da409b46d5ed2723b70dff6a5445776ad95c34b5d1a84de7f2/traci-1.28.0-py2.py3-none-any.whl" },
+]

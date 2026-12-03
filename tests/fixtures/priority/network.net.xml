@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='utf-8'?>
+<net xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+  <location netOffset="50.00,20.00" convBoundary="0.00,0.00,200.00,58.00" origBoundary="-50.00,-20.00,150.00,38.00" projParameter="!" />
+  <edge id="detour1" from="fork" to="bend" priority="-1" length="64.00">
+    <lane id="detour1_0" index="0" speed="10.00" length="64.00" shape="55.51,22.18 99.03,55.25" />
+  </edge>
+  <edge id="detour2" from="bend" to="merge" priority="-1" length="64.00">
+    <lane id="detour2_0" index="0" speed="10.00" length="64.00" shape="100.97,55.25 144.49,22.18" />
+  </edge>
+  <edge id="endA" from="merge" to="c" priority="-1" length="50.00">
+    <lane id="endA_0" index="0" speed="10.00" length="50.00" shape="155.11,16.23 199.41,-1.49" />
+  </edge>
+  <edge id="endB" from="merge" to="d" priority="-1" length="50.00">
+    <lane id="endB_0" index="0" speed="10.00" length="50.00" shape="155.11,20.32 200.59,38.51" />
+  </edge>
+  <edge id="fast" from="fork" to="merge" priority="-1" length="100.00">
+    <lane id="fast_0" index="0" speed="10.00" length="100.00" shape="56.79,18.40 143.21,18.40" />
+  </edge>
+  <edge id="startA" from="a" to="fork" priority="-1" length="50.00">
+    <lane id="startA_0" index="0" speed="10.00" length="50.00" shape="0.59,-1.49 44.89,16.23" />
+  </edge>
+  <edge id="startB" from="b" to="fork" priority="-1" length="50.00">
+    <lane id="startB_0" index="0" speed="10.00" length="50.00" shape="-0.59,38.51 44.89,20.32" />
+  </edge>
+  <junction id="a" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,-0.00 1.19,-2.97" />
+  <junction id="b" type="dead_end" x="0.00" y="40.00" incLanes="" intLanes="" shape="0.00,40.00 -1.19,37.03" />
+  <junction id="bend" type="priority" x="100.00" y="58.00" incLanes="detour1_0" intLanes="" shape="101.94,56.53 100.00,53.98 98.06,56.53 99.35,57.18 100.00,57.26 100.65,57.18 101.29,56.94">
+    <request index="0" response="0" foes="0" />
+  </junction>
+  <junction id="c" type="dead_end" x="200.00" y="0.00" incLanes="endA_0" intLanes="" shape="198.81,-2.97 200.00,0.00" />
+  <junction id="d" type="dead_end" x="200.00" y="40.00" incLanes="endB_0" intLanes="" shape="201.19,37.03 200.00,40.00" />
+  <junction id="fork" type="priority" x="50.00" y="20.00" incLanes="startA_0 startB_0" intLanes="" shape="54.55,23.46 56.48,20.91 55.99,20.40 55.96,20.23 56.09,20.10 56.36,20.03 56.79,20.00 56.79,16.80 54.33,16.80 52.49,16.74 50.98,16.57 49.51,16.23 47.78,15.64 45.49,14.75 44.30,17.72 44.92,18.09 45.00,18.28 44.92,18.46 44.69,18.65 44.30,18.83 45.49,21.80 48.50,21.19 50.01,21.32 51.52,21.74 53.03,22.45">
+    <request index="0" response="0000" foes="0100" />
+    <request index="1" response="0000" foes="1100" />
+    <request index="2" response="0011" foes="0011" />
+    <request index="3" response="0010" foes="0010" />
+  </junction>
+  <junction id="merge" type="priority" x="150.00" y="20.00" incLanes="fast_0 detour2_0" intLanes="" shape="154.51,21.80 155.70,18.83 155.08,18.46 155.00,18.28 155.08,18.09 155.31,17.91 155.70,17.72 154.51,14.75 152.22,15.64 150.49,16.23 149.02,16.57 147.51,16.74 145.67,16.80 143.21,16.80 143.21,20.00 143.91,20.10 144.04,20.23 144.01,20.40 143.84,20.63 143.52,20.91 145.45,23.46 148.48,21.74 149.99,21.32 151.50,21.19 153.01,21.35">
+    <request index="0" response="0000" foes="0100" />
+    <request index="1" response="0000" foes="1100" />
+    <request index="2" response="0011" foes="0011" />
+    <request index="3" response="0010" foes="0010" />
+  </junction>
+  <connection from="detour1" to="detour2" fromLane="0" toLane="0" dir="r" state="M" />
+  <connection from="detour2" to="endA" fromLane="0" toLane="0" dir="s" state="m" />
+  <connection from="detour2" to="endB" fromLane="0" toLane="0" dir="l" state="m" />
+  <connection from="fast" to="endA" fromLane="0" toLane="0" dir="R" state="M" />
+  <connection from="fast" to="endB" fromLane="0" toLane="0" dir="s" state="M" />
+  <connection from="startA" to="fast" fromLane="0" toLane="0" dir="R" state="M" />
+  <connection from="startA" to="detour1" fromLane="0" toLane="0" dir="s" state="M" />
+  <connection from="startB" to="fast" fromLane="0" toLane="0" dir="s" state="m" />
+  <connection from="startB" to="detour1" fromLane="0" toLane="0" dir="l" state="m" />
+</net>
