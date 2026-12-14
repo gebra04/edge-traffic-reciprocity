@@ -1,0 +1,311 @@
+Coordenação de rotas urbanas com créditos individuais por desvios.
+
+Diego Luis Valim e Murilo Coelho Gebra. Universidade Federal de Itajubá.
+
+Resumo.
+
+A redistribuição do tráfego urbano pode aliviar gargalos e impor viagens mais demoradas a alguns veículos. Este trabalho avalia um coordenador de rotas que concede um crédito individual após a confirmação de um desvio com custo adicional estimado positivo. Em rodadas posteriores, o saldo pode proteger o veículo de outro desvio quando há uma alternativa de benefício coletivo semelhante. Em uma rede reduzida no Sumo, a prioridade mudou a escolha do segundo veículo desviado. No Rio de Janeiro, das sete horas às oito horas, a coordenação com créditos reduziu o excesso de fluxo em relação ao rerroteamento periódico em quarenta e seis vírgula nove por cento com limiar de cinquenta por cento e em vinte e quatro vírgula um por cento com limiar de oitenta por cento. A intervenção antecipada também reduziu o excesso medido acima de oitenta por cento da capacidade. Entre os quatorze veículos que usaram créditos antes das oito horas e concluíram a viagem nos dois modos coordenados a cinquenta por cento, nove chegaram em menos tempo e cinco demoraram mais.
+
+Introdução.
+
+Em uma malha urbana, redirecionar parte do tráfego pode aliviar um gargalo e, ao mesmo tempo, sobrecarregar as vias que recebem os veículos desviados. A decisão de alterar uma rota precisa considerar quando esses veículos chegarão aos trechos da alternativa e quanta capacidade estará disponível nesse momento. Há também um custo individual. Um trajeto conveniente para a rede pode levar mais tempo que a melhor rota disponível para aquele veículo. Quando o coordenador toma decisões sucessivas, os desvios e seus custos podem se concentrar nos mesmos participantes.
+
+A decisão acerca de quem recebe um desvio torna-se relevante quando dois veículos podem aliviar o mesmo gargalo por caminhos diferentes. Uma regra que escolhe apenas pelo alívio esperado e pelo menor custo imediato pode selecionar novamente um participante já desviado. Para examinar esse efeito, o histórico individual precisa ser acompanhado ao longo de mais de uma decisão. A rede reduzida do estudo cria essa oportunidade de forma controlada, enquanto o cenário urbano permite observar quando ela surge na demanda simulada.
+
+Definição do problema.
+
+Este trabalho investiga se a prioridade por créditos individuais pode reduzir a concentração dos desvios e do tempo adicional estimado entre veículos conectados, mantendo o desempenho do tráfego. A proposta considera um coordenador que avalia as rotas disponíveis e registra um crédito quando um veículo cumpre um desvio com custo estimado positivo. Em uma rodada posterior, o saldo pode dar prioridade ao veículo para conservar sua rota quando há outra opção com alívio semelhante para a rede.
+
+Objetivos.
+
+Objetivo geral.
+
+Avaliar, por simulação, o efeito da prioridade por créditos sobre a distribuição dos desvios e a sobrecarga viária.
+
+Objetivos específicos.
+
+Implementar um fluxo de atribuição de rotas sensível à capacidade dos trechos, verificar se os créditos alteram a escolha em decisões sucessivas e comparar as políticas de roteamento em uma malha urbana. A análise distingue o excesso de fluxo observado, que descreve o desempenho coletivo, da frequência de desvios e do custo estimado acumulado, que descrevem o ônus individual. A duração das viagens e a quantidade de viagens pendentes completam o conjunto de medidas necessárias para interpretar a eficiência temporal.
+
+A comparação também deve distinguir mudanças de decisão de mudanças no deslocamento. Uma prioridade pode alterar a rota atribuída antes que o veículo percorra a alternativa. Por isso, as atribuições são analisadas junto com confirmações e viagens concluídas. Essa distinção permite identificar o efeito imediato da regra mesmo quando a janela de observação termina com veículos em andamento.
+
+O recorte do estudo é o rerroteamento de viagens em andamento. O coordenador recebe as rotas em vigor e pode alterar seu trecho remanescente para reduzir uma sobrecarga prevista. Cada viagem conserva o destino, e a alternativa precisa respeitar a conectividade da malha e o limite de custo individual. Esse recorte permite examinar a distribuição do esforço de desvio enquanto se mantêm os mesmos pares de origem e destino.
+
+Contribuição.
+
+A contribuição é um protótipo que combina previsão de carga por trecho e intervalo, avaliação de rotas alternativas e uma regra de prioridade baseada em desvios já cumpridos.
+
+Metodologia.
+
+O estudo foi conduzido como Pesquisa Experimental. Uma rede reduzida permitiu verificar a concessão e o uso da prioridade em duas decisões. Em seguida, o mecanismo foi executado no cenário do Rio de Janeiro com Sumo e Tráci. A comparação urbana incluiu o rerroteamento periódico do cenário de referência e duas versões do mesmo coordenador, que se distinguem pelo uso do saldo na decisão.
+
+Na rede reduzida, a prioridade alterou a escolha do veículo desviado. No Rio de Janeiro, a coordenação reduziu mais o excesso quando interveio a cinquenta por cento da capacidade estimada. Nesse limiar, os créditos aumentaram as chegadas, mas também o excesso em relação à coordenação sem créditos.
+
+Fundamentação teórica.
+
+Conceitos fundamentais.
+
+Atribuição de rotas e custo individual.
+
+A atribuição de tráfego associa viagens entre origens e destinos aos caminhos disponíveis em uma rede. No equilíbrio do usuário, nenhum participante reduz seu custo mudando unilateralmente de rota. Já o ótimo do sistema corresponde à melhor atribuição segundo um objetivo agregado, como a soma dos tempos de viagem. Esses objetivos podem entrar em conflito quando aliviar um gargalo exige que alguns veículos percorram rotas mais demoradas, segundo Vitale e Roncoli.
+
+O custo adicional de um desvio pode ser estimado comparando a rota atribuída com a rota individual viável de menor tempo no instante da decisão. A diferença entre essas estimativas quantifica o custo previsto. A duração observada de uma viagem também depende do tráfego que se forma depois da escolha. Para medir a concentração do ônus, é preciso associar os desvios confirmados e o custo estimado à identidade do veículo ao longo das rodadas. Uma média geral pode ocultar a repetição de desvios em um grupo pequeno.
+
+Capacidade, fluxo e sobrecarga.
+
+Capacidade de fluxo expressa quantos veículos podem passar por um trecho em determinado tempo. Ocupação descreve a presença de veículos na via, e densidade relaciona essa presença à sua extensão. Neste estudo, a sobrecarga é definida a partir de contagens de passagem por trecho e intervalo, comparadas com um limite operacional derivado da capacidade estimada. Como a capacidade depende das características da via, a mesma contagem pode indicar excesso em um trecho e caber no limite de outro.
+
+Um desvio pode reduzir a demanda em um gargalo e concentrar chegadas em outro trecho. Esse efeito, conhecido como congestion shifting, motiva o uso de informações sobre os caminhos alternativos, segundo Du e colaboradores. A previsão por intervalo permite considerar os instantes em que as contribuições de várias rotas coincidem, além de localizar os trechos onde há risco de excesso.
+
+Uma rota reúne vários trechos e pode alterar o fluxo em todos eles. A unidade trecho e intervalo associa cada passagem ao lugar e ao período em que ela ocorre. A agregação do excesso nessas unidades descreve quanto o tráfego ultrapassa o limite adotado. Ela depende tanto das passagens registradas quanto da estimativa de capacidade. Por exemplo, dois trechos com a mesma contagem podem ter números de faixas distintos e contribuir de maneira diferente para a sobrecarga acumulada.
+
+Esse indicador complementa os tempos de viagem. Desviar veículos antes de uma chegada simultânea ao gargalo pode reduzir a concentração de passagens naquele intervalo. Os trajetos alternativos ainda podem aumentar a distância ou o tempo necessário para alcançar o destino. A análise das duas medidas mostra se a redistribuição observada nos trechos é acompanhada de uma mudança nas durações das viagens.
+
+Compensação entre rodadas.
+
+Um crédito vincula a decisão atual ao histórico do participante. Para aplicar esse princípio ao roteamento, o coordenador precisa reconhecer o veículo novamente, registrar o cumprimento da rota atribuída e encontrar outra decisão em que o saldo possa influenciar a escolha. Se a viagem terminar logo depois da concessão, uma análise baseada apenas em durações concluídas deixa de captar uma eventual oportunidade futura de uso.
+
+A comparação de políticas precisa distinguir os eventos que dão origem ao saldo, as escolhas orientadas pelo saldo e as consequências dessas escolhas. Um crédito concedido indica que houve um desvio confirmado com custo adicional estimado. Um crédito debitado indica o uso de prioridade sob os critérios do coordenador. A frequência e o custo dos desvios confirmados permitem observar como o ônus se distribuiu depois da atribuição.
+
+A recorrência e o custo acumulado descrevem dimensões diferentes da distribuição. Um veículo pode enfrentar um único desvio longo, enquanto outro recebe mais de um desvio breve. O registro de frequência mostra quem foi escolhido repetidamente. O custo estimado em segundos permite comparar o ônus acumulado mesmo quando a frequência é igual. O crédito unitário retém a ocorrência de uma contribuição confirmada. A medida de custo, registrada à parte, preserva a diferença de duração entre contribuições.
+
+Tecnologias envolvidas.
+
+Veículos conectados podem fornecer dados sobre o trânsito e receber instruções de rota. O processamento em borda aproxima parte desse fluxo de informação dos dispositivos ou da infraestrutura viária. Chen e Qiu, por exemplo, usam servidores de borda em interseções para orientar rotas e controlar semáforos. No modelo deste trabalho, os veículos são os nós de borda e o coordenador gerencia as rotas e os saldos. A avaliação se concentra nas decisões de roteamento simuladas.
+
+A malha é representada por um grafo direcionado, em que as trajetórias percorrem trechos conectados. O simulador Sumo fornece o estado do tráfego e executa a movimentação dos veículos. Sua interface Tráci permite ao coordenador consultar esse estado e alterar as rotas durante a execução. No modo mesoscópico, o tráfego é representado por filas em segmentos da rede, com granularidade compatível com uma avaliação agregada do escoamento.
+
+Trabalhos relacionados.
+
+Principais trabalhos da literatura.
+
+Lu e colaboradores atualizam custos e capacidade residual para orientar o tráfego em uma área com obras. Nguyen e colaboradores combinam atribuição de tráfego com orientação de velocidade, enquanto Chen e Qiu associam orientação de rotas a controle semafórico com processamento em borda. Elbery e colaboradores também coordenam a demanda, mas atuam sobre horários de partida para escoar o tráfego após eventos. Esses estudos ajudam a identificar formas de aliviar gargalos. A presença de intervenções sobre velocidade, semáforos ou partidas limita a comparação direta de seus resultados com uma política que altera apenas as rotas.
+
+Vitale e Roncoli calculam rotas em unidades de interseção com custos sensíveis a tempo e ocupação. Du e colaboradores consideram a popularidade dos caminhos para evitar que as recomendações transfiram a sobrecarga. Já Wang e colaboradores tratam do balanceamento de solicitações entre servidores de borda. O primeiro e o segundo trabalhos orientam a avaliação da capacidade viária e das alternativas de desvio. O terceiro oferece uma referência para a distribuição do processamento.
+
+A prioridade individual aparece no Slém de Alghuson e colaboradores, no qual a pontuação de conduta dos motoristas influencia o acesso a rotas favoráveis. Outros trabalhos tratam diretamente de decisões repetidas. O CARMA redistribui créditos ofertados para acessar a faixa rápida de um gargalo, segundo Elokda e colaboradores. Salazar e colaboradores estudam moedas artificiais em roteamento com urgência variável. Hoffmann e colaboradores investigam a compensação temporal por alternância de rotas.
+
+Comparação entre as soluções existentes.
+
+Os cenários da literatura também condicionam a comparação. Vitale e Roncoli usam uma rede de Sioux Falls adaptada e comparam sua política com cálculo de rotas em tempos de fluxo livre. Du et al. simulam um recorte de Manhattan no Sumo com uma política guiada pela popularidade das rotas. O Slém é avaliado em uma rede da u ésse setenta e cinco com classes de motoristas. As diferenças de demanda, política de referência e escopo da intervenção fazem com que os percentuais de melhoria desses estudos respondam a perguntas distintas.
+
+O CARMA dá acesso prioritário a uma faixa, e a prioridade decorre de ofertas. No sistema aqui estudado, o coordenador atribui trajetos em uma malha com vários gargalos. O saldo decorre do cumprimento de um desvio, sem oferta voluntária de créditos. A alternância de rotas estudada em Wardropian Cycles motiva observar os mesmos participantes ao longo de várias decisões. Aqui, o teste reduzido reúne essa condição por meio de duas levas com as mesmas identidades.
+
+As políticas também diferem na forma de obter o benefício coletivo. A orientação de Lu et al. trata o estado de uma área com capacidade temporariamente alterada. A redistribuição de Vitale e Roncoli usa custos sensíveis ao tráfego para procurar caminhos. O coordenador deste estudo estima o fluxo de um conjunto de rotas já em vigor e troca apenas atribuições cujo benefício líquido previsto é positivo. Assim, a comparação com esses trabalhos ajuda a explicar a construção da regra, enquanto os contrastes quantitativos do artigo usam o mesmo cenário simulado.
+
+A pontuação do Slém e os créditos aqui propostos dão tratamento distinto aos participantes com históricos diferentes. No Slém, o histórico representa a conduta do motorista. No coordenador deste estudo, o saldo registra quantas vezes houve contribuição com custo adicional estimado positivo. As moedas artificiais estudadas por Salazar et al. introduzem ainda a urgência da viagem na decisão. A regra implementada usa o saldo entre opções de alívio próximo, com o custo individual limitado pelo orçamento da viagem.
+
+A dificuldade de comparar os resultados da literatura decorre também das métricas. Atraso, tempo de viagem e desempenho de servidores captam efeitos distintos. No estudo de Chen e Qiu, o controle semafórico pode alterar o escoamento mesmo quando se mantém a mesma política de orientação. No trabalho de Wang et al., distribuir o processamento entre servidores trata o atendimento das solicitações. Um sistema que atende mais solicitações por segundo ainda precisa ser avaliado para saber como suas decisões afetam a circulação e como o custo dos desvios se distribui.
+
+Nos estudos sobre compensação, o horizonte também muda a pergunta experimental. A alternância de rotas ao longo de dias permite que um usuário volte ao sistema em condições semelhantes. Um saldo usado dentro de uma única viagem depende da presença do veículo em rodadas posteriores. Neste trabalho, esses dois casos correspondem, respectivamente, à identidade reutilizada nas levas da rede reduzida e ao identificador que permanece ativo durante as rodadas urbanas. Essa diferença ajuda a interpretar por que a mesma regra pode ser acionada no teste pequeno e pouco usada na janela urbana.
+
+A comparação experimental deste trabalho pergunta se registrar a contribuição de cada veículo e usar esse saldo na escolha de desvios pode distribuir melhor o custo do rerroteamento. As duas versões coordenadas compartilham a mesma lógica de previsão e geração de rotas. Assim, o contraste entre elas se concentra na prioridade.
+
+Metodologia.
+
+Problema investigado.
+
+A avaliação distingue duas intervenções. A primeira substitui o rerroteamento periódico do Sumo por um coordenador que procura reduzir o excesso previsto de fluxo. A segunda usa créditos individuais para decidir quem assume um desvio quando há alternativas com alívio semelhante.
+
+Hipóteses.
+
+A hipótese de desempenho coletivo é que a coordenação diminui o excesso observado frente ao rerroteamento periódico. A hipótese sobre a prioridade é que o saldo pode poupar quem já assumiu um custo e reduzir a concentração dos desvios em decisões sucessivas. A duração das viagens e o excesso observado permitem examinar se a mudança de prioridade traz efeitos coletivos.
+
+A rede reduzida testa o mecanismo em condições em que o saldo adquirido na primeira decisão pode ser usado na segunda. O cenário urbano testa o comportamento da mesma regra sob demanda distribuída no tempo e com rotas que compartilham trechos. O efeito urbano sobre a equidade requer observar desvios concluídos e comparar a distribuição do custo individual. Mudanças na atribuição permitem identificar quando a regra atuou e quais veículos ela afetou.
+
+Ambiente experimental.
+
+O projeto requer Python três ponto doze ou superior e fixa as versões do simulador e do Tráci. As métricas analisadas descrevem o tráfego simulado.
+
+Simulador e interfaces.
+
+Todas as execuções analisadas usaram Eclipse Sumo um ponto vinte e oito ponto zero. A rede reduzida e os pilotos urbanos com limiar de quatro por cento e vinte por cento foram executados pela a pê i C mais mais embarcada do Sumo, identificada nos registros como lib sumo cê pê pê. Essa interface foi usada quando o ambiente de execução bloqueou a conexão tê cê pê local. Os demais pilotos concluídos e o lote urbano principal usaram Tráci um ponto vinte e oito ponto zero, a pê i vinte e dois. Nesse modo, o executor abre o Sumo em um processo separado e envia as consultas e atualizações de rota pela conexão local.
+
+Os modos de cada configuração foram executados com a mesma interface. A rede reduzida verifica a ordem das decisões e a movimentação do saldo na a pê i embarcada. No lote principal, o Tráci executa as três políticas sob a mesma configuração de dados de entrada e coleta os indicadores de tráfego. A troca de interface entre lotes descreve como as simulações foram conduzidas. A comparação de políticas é feita dentro de cada lote.
+
+A configuração mesoscópica do Sumo representa o deslocamento por filas em segmentos da malha. Seu uso permite estudar o escoamento em uma rede urbana com uma representação agregada das interações entre veículos. A previsão de capacidade do coordenador emprega faixas, duração do intervalo e espaçamento temporal. Semáforos e conversões podem limitar o escoamento no simulador além do que essa aproximação representa. Os dados de fluxo observado vêm da simulação. A lógica prevista pelo coordenador é avaliada por meio de seus efeitos sobre esses dados.
+
+As tentativas urbanas com a configuração publicada, que usava cê agá e quinze threads, foram interrompidas pelo monitor de memória. Os ensaios concluídos usaram Dijkstra e uma thread em todos os modos. A comparação de tempo computacional e a caracterização da máquina ficam fora dos resultados do lote.
+
+Conjuntos de dados e cenários.
+
+O cenário urbano do Rio de Janeiro integra a coleção de arquivos de simulação de vinte e quatro horas de tráfego em cinco grandes cidades, catalogada no Sumo. A rede descreve trechos, faixas e conexões. O arquivo de demanda registra horários de partida e pares origem e destino. O cadastro de zonas de análise de tráfego permite associar trechos a regiões. O lote de uma hora registrou setecentos e vinte zonas nessa associação, que é usada para contextualizar registros de sobrecarga. A decisão de desvio é calculada sobre os trechos.
+
+A seleção das janelas foi feita pelos tempos de início e de duração da execução, mantendo os arquivos de rede e demanda do cenário. Os três modos do lote principal preservaram o fator de escala de demanda de zero vírgula nove definido na configuração do Rio. A elegibilidade de cem por cento nos modos coordenados se aplica aos veículos que entram nessa demanda simulada. Os pilotos abrangeram as quatro horas às quatro e dez da manhã. O lote principal abrangeu as sete horas às oito horas. Nas duas janelas, os modos de um mesmo lote receberam os mesmos dados de entrada e a mesma semente. Os arquivos de saída foram gravados separadamente por execução.
+
+A rede reduzida usa uma configuração própria, com um gargalo, uma rota alternativa e duas levas de viagens. Um arquivo jêison associa os identificadores das viagens às identidades persistentes A e B. Assim, uma identidade pode acumular saldo em uma viagem e voltar a participar em outra. No cenário urbano, cada veículo mantém seu identificador durante a viagem, e o lote avalia o reaproveitamento do crédito entre rodadas dessa janela.
+
+Configuração dos experimentos.
+
+O modo original usa o rerroteamento periódico do cenário. Sem prioridade, o coordenador considera o alívio previsto e o custo. Com prioridade, também considera o saldo entre trocas de benefício próximo.
+
+O modo original preserva a política de rerroteamento periódico do cenário, configurada com probabilidade de cinquenta por cento para o dispositivo de rerroteamento e período de trezentos e sessenta segundos. No lote de uma hora, os modos coordenados operam em rodadas de trezentos segundos, com cem por cento de elegibilidade. O lote usa Dijkstra e uma thread nos três modos. Com a mesma coleta de fluxo e viagens, esse desenho compara as políticas completas, que diferem na frequência, na elegibilidade para rerroteamento e no critério usado para escolher as rotas. Nos dois modos coordenados, o executor desativa o dispositivo de rerroteamento nativo, preservando o cálculo inicial de caminhos a partir dos pares origem e destino. Os dois coordenadores calculam os custos, monitoram o cumprimento dos desvios e registram concessões. A diferença de tratamento é o uso do saldo para escolher a troca e o débito quando a prioridade é aplicada. Por isso, o contraste com o original avalia a política de coordenação, enquanto a comparação entre os modos coordenados avalia a prioridade.
+
+Na rede reduzida, o par comparado cobriu cento e quatro segundos, com a semente vinte e três mil quatrocentos e vinte e três. As rodadas ocorreram a cada segundo, com horizonte de quarenta e cinco segundos e intervalos de contagem de vinte segundos. O limiar e a elegibilidade foram de cem por cento. Nos pilotos urbanos, o limiar variou de quatro a oitenta e cinco por cento. A participação foi de dez, cinquenta ou cem por cento, com rodadas a cada dois ou cinco minutos. Nos lotes principais, as rodadas ocorreram a cada cinco minutos. Em todos os ensaios urbanos, o horizonte foi de cinco minutos e a contagem foi feita por minuto.
+
+Nos pilotos, variaram o limiar, a fração elegível e a frequência das rodadas para observar em quais configurações o coordenador identificava excesso e chegava a aplicar desvios. No lote urbano principal, cada um dos três modos teve uma execução por limiar. Para separar o efeito da intervenção do critério de medição, recalculou-se também o excesso dos dois lotes com o mesmo limiar de avaliação de oitenta por cento. A rede reduzida teve uma execução em cada modo coordenado para comparação e uma execução adicional com prioridade. A configuração de quatro por cento também foi repetida no modo com prioridade. A semente fixa e a repetição das condições dentro de cada lote tornam os contrastes rastreáveis. A avaliação tem alcance descritivo, pois o lote principal abrange uma janela e uma semente.
+
+Contrastes e critérios de interpretação.
+
+Os dois contrastes urbanos usam a mesma rede e demanda. A conclusão sobre o efeito dos créditos depende de a prioridade ser acionada dentro da janela e de haver tempo para acompanhar o cumprimento da rota alterada.
+
+As janelas curtas foram usadas para explorar parâmetros. Em um piloto com pouco excesso, a ausência de desvios pode decorrer tanto da carga viária quanto da escolha do limiar. Entre configurações com participações distintas, também muda o conjunto de veículos candidatos. Por esse motivo, as linhas dos pilotos servem para caracterizar as condições em que há decisões, e as diferenças entre políticas são interpretadas dentro de cada linha. Os limiares de quatro por cento, vinte por cento, cinquenta por cento e oitenta e cinco por cento têm função exploratória. A escolha de cinquenta por cento para a comparação de uma hora fixa um ponto de operação comum entre os três modos. O desenho do experimento não estima um limiar ótimo.
+
+A rede reduzida e a malha urbana oferecem oportunidades de uso do saldo em escalas diferentes. Na primeira, as duas levas são construídas para que uma identidade reapareça quando o coordenador encontra novo excesso. Na segunda, a demanda é a do arquivo de simulação e o saldo pode se acumular durante a viagem. Nessa janela, o número de rodadas após a concessão e a disponibilidade de candidatos com alívio semelhante limitam as oportunidades de usar a prioridade.
+
+Métricas de avaliação.
+
+A capacidade estimada de um trecho é o número de faixas multiplicado pela duração do intervalo e dividido pelo espaçamento temporal de referência. No lote urbano, esse espaçamento é de um vírgula quarenta e cinco segundos. O fluxo observado soma os veículos que saíram do trecho e os que terminaram a viagem nele. Para obter o excesso, subtrai-se do fluxo a capacidade multiplicada pelo limiar. Se a diferença for negativa, considera-se zero. A soma dos excessos sobre trechos e intervalos completos da janela fornece o excesso acumulado. Um mesmo veículo pode contribuir em mais de um trecho. A unidade corresponde a passagens acima do limite estimado, e o valor pode ser fracionário. A comparação direta entre modos usa o mesmo limiar.
+
+As durações foram obtidas do arquivo de informações de viagem. Viagens com horário de chegada registrado entram na média de concluídas. As viagens sem chegada são contabilizadas em separado. Para comparar os mesmos trajetos entre modos, emparelham-se pelo identificador as viagens que concluíram em ambos. Esse procedimento permite calcular diferenças de duração em pares e identificar viagens que só concluíram em uma execução.
+
+A distribuição do ônus usa eventos de atribuição, confirmação, cancelamento e mudança de saldo. O custo previsto da atribuição é a diferença positiva entre a duração estimada da alternativa e a da melhor rota individual encontrada. O custo estimado confirmado soma esses valores para os desvios que cumpriram o critério de confirmação. A análise examina a frequência desses eventos por veículo e os casos em que o saldo mudou a decisão. Atribuições ainda pendentes no encerramento são relatadas como decisões em aberto, com custos estimados registrados.
+
+O indicador de tempo de viagem foi interpretado junto à taxa de conclusão da janela. Para cada modo, a duração média corresponde à soma das durações registradas no conjunto de chegadas dividida pelo número de registros desse conjunto. No pareamento, calcula-se a diferença de duração para cada identificador em comum e examinam-se a média, a mediana e o sinal das diferenças. Esses dois resumos se complementam. O primeiro descreve as chegadas de cada política, enquanto o segundo mantém o mesmo conjunto de identificadores ao calcular diferenças.
+
+A evidência de redistribuição também tem duas etapas. Para detectar o uso da prioridade, procura-se um débito associado à mudança de atribuição e identifica-se quem recebeu a rota em cada modo. Para avaliar a distribuição do custo dos desvios cumpridos, agrupam-se as confirmações por veículo, preservando a diferença entre participantes que tiveram confirmação e aqueles que permaneceram sem desvio confirmado. Uma comparação apenas do total de desvios pode perder mudanças na recorrência. Uma comparação apenas de atribuições pode incluir desvios ainda em andamento.
+
+Validade das comparações.
+
+A execução de referência e as execuções coordenadas compartilham a janela, a rede, a demanda, a semente, o algoritmo de procura de rotas configurado no simulador e a instrumentação de coleta. O limite que define o excesso observado também é o mesmo. A comparação entre essas políticas é de interesse operacional, pois reúne diferenças que aconteceriam ao substituir o rerroteamento periódico pelo coordenador. Para identificar o efeito dos créditos, usa-se o par de modos coordenados, no qual a geração de candidatas, a elegibilidade e as restrições de custo são iguais.
+
+A condição com cem por cento de elegibilidade testa o mecanismo com acesso ao conjunto mais amplo de participantes, mas cada decisão ainda depende das rotas disponíveis. Um veículo elegível pode estar fora de um trecho sobrecarregado, ter um desvio pendente ou encontrar somente alternativas além de seu orçamento. A fração elegível define, portanto, quem pode receber um desvio, enquanto o número de desvios depende das condições que o coordenador encontra.
+
+O pareamento das viagens concluídas responde a uma pergunta mais restrita que a comparação do total de chegadas. O conjunto pareado contém somente viagens com duração disponível nos dois modos. A quantidade de viagens que só terminaram em um deles informa quanto a composição dessa amostra mudou. Quando a prioridade atua perto do fim da janela, a comparação dos eventos de atribuição mostra a decisão tomada, enquanto as durações finais das viagens afetadas dependem de acompanhamento posterior.
+
+Unidade de análise e encerramento da janela.
+
+Para o desempenho coletivo, a unidade de observação da sobrecarga é o par trecho e intervalo. A agregação para o lote preserva a possibilidade de recuperar os dados de cada trecho. A leitura das séries por intervalo ajuda a verificar se a diferença acumulada ocorre de forma distribuída ou se é concentrada em alguns momentos. As zonas podem agrupar os registros para análises complementares, sem alterar o cálculo de excesso.
+
+Para avaliar recorrência, a unidade é o veículo nos registros urbanos e a identidade persistente no teste reduzido. Uma atribuição é registrada no momento em que a rota é aplicada. Uma confirmação exige acompanhamento posterior. Por isso, contar atribuições permite identificar o efeito imediato da prioridade, e contar confirmações permite examinar o ônus estimado dos desvios cumpridos dentro da janela. Os casos pendentes precisam permanecer na análise descritiva, especialmente quando uma decisão acontece no instante de parada do simulador.
+
+A reprodução considera a janela efetiva de simulação registrada nos arquivos de saída, além dos parâmetros solicitados ao executor. A inspeção inclui o número de rodadas, o uso do rerroteamento nativo e a presença dos arquivos de viagens e fluxo. Desse modo, uma execução interrompida antes de produzir as métricas fica identificada como tentativa, enquanto a análise numérica usa os lotes concluídos.
+
+Desenvolvimento.
+
+Implementação realizada.
+
+O executor prepara uma configuração do Sumo para cada execução, carrega a rede e avança a simulação pela interface selecionada para o ensaio. Nos modos coordenados, ele chama o observador a cada passo e aciona a decisão de roteamento nos instantes programados. O observador acompanha partidas, chegadas, rotas em vigor e desvios pendentes. O coordenador usa esses dados para prever onde haverá excesso de fluxo, avaliar rotas alternativas e aplicar trocas. Outro script agrega as saídas e produz os gráficos.
+
+A leitura da malha extrai comprimento, velocidade e número de faixas de cada trecho. As conexões dirigidas preservam as permissões das faixas para cada classe de veículo. A estrutura resultante permite buscar caminhos em que cada transição seja admissível. As zonas de análise de tráfego aparecem como atributos dos trechos nos registros. O cálculo de capacidade e a escolha de rotas operam na malha completa.
+
+Para cada veículo participante, o coordenador mantém contadores de atribuições e confirmações, custo adicional acumulado e uma referência de duração da viagem. Uma estrutura separada guarda a rota aplicada e o ponto a partir do qual a passagem pelo desvio pode ser confirmada. O saldo é indexado pela identidade persistente. Na rede reduzida, essa identidade agrupa viagens de levas distintas. Na ausência de um mapeamento, o identificador do veículo da simulação é usado como chave do saldo.
+
+O passo do simulador e a rodada de roteamento operam em frequências diferentes. Entre duas rodadas, o executor continua avançando o trânsito e o observador continua verificando as rotas já aplicadas. Assim, o saldo obtido em uma confirmação pode estar disponível para a próxima decisão.
+
+Configuração experimental.
+
+O executor lê o arquivo de configuração de origem e cria uma cópia na pasta da execução. As referências aos arquivos de rede, demanda e zonas passam a usar seus caminhos resolvidos. Os nomes dos arquivos de saída apontam para a pasta do modo em execução. Essa preparação permite rodar as três políticas sobre as mesmas entradas e mantém os resultados de cada modo em diretórios próprios.
+
+A instrumentação acrescenta ao Sumo um coletor de dados por trecho com período igual ao intervalo de contagem. O arquivo de viagens inclui também as viagens em andamento no fim da simulação. Nos dois modos coordenados, a configuração zera a probabilidade e os períodos de rerroteamento do dispositivo nativo e limpa sua lista explícita de veículos. A configuração mesoscópica desses modos também desativa o histórico de horários de saída por trecho no arquivo de rotas, devido à falha documentada após alterações de rota com a função de alteração de rota nessa versão. As contagens de fluxo são coletadas pelo arquivo dedicado.
+
+A fração elegível é aplicada às partidas. O coordenador usa um valor determinístico derivado da semente e da identidade, de modo que uma mesma identidade tenha a mesma elegibilidade nos dois modos coordenados. Na projeção de carga, entram os veículos em circulação cuja rota pode ser representada no grafo do coordenador, inclusive os que não podem ser desviados. Essa distinção permite testar participação parcial sem retirar do trânsito projetado a demanda dos demais viajantes.
+
+Algoritmos utilizados.
+
+Previsão por trecho e busca de rotas.
+
+A rodada começa pela leitura do trecho atual, da posição e da rota remanescente dos veículos em circulação. Para calcular os tempos, o protótipo usa a velocidade média do último passo nos trechos consultados, limitada à velocidade da via e com piso de um metro por segundo na fórmula. Nos trechos sem observação válida, usa a velocidade da via. Essas estimativas permanecem fixas durante a rodada. A projeção abrange as rotas representáveis dos veículos ativos naquele momento. As partidas que ainda não ocorreram ficam fora da previsão dessa rodada e podem aparecer nas rodadas seguintes. A projeção desconta a parte já percorrida do trecho atual e acumula os tempos até a saída de cada trecho da rota. Cada saída dentro do horizonte soma uma passagem à célula formada pelo trecho e pelo intervalo de previsão.
+
+A agregação das rotas em vigor forma a previsão inicial. Para propor uma troca, o coordenador considera participantes cuja rota prevista passa por uma célula sobrecarregada e que estão livres de desvio pendente. O primeiro e o último trechos da rota são preservados. O algoritmo de Dijkstra busca o caminho admissível de menor tempo remanescente. Quando há um gargalo removível, também procura um caminho que evite o trecho de maior excesso previsto entre os que podem ser retirados. O resultado contém até três referências por veículo: a rota atual, a melhor rota estimada e a alternativa que contorna o gargalo, quando encontrada.
+
+A tolerância de custo usa dois limites. No lote principal, o orçamento acumulado é o menor valor entre seiscentos segundos e cinquenta por cento da duração remanescente estimada quando a conta da viagem foi criada. Na rodada atual, a margem disponível é o menor valor entre o saldo desse orçamento e cinquenta por cento do tempo da melhor rota estimada. Cada candidato que excede essa margem é descartado. O orçamento é atualizado pelo custo atribuído, enquanto o custo confirmado é acumulado quando o desvio é cumprido.
+
+Exemplo de uma projeção.
+
+Com duas faixas, um intervalo de sessenta segundos e espaçamento de um vírgula quarenta e cinco segundos, a estimativa de capacidade do trecho é de aproximadamente oitenta e dois vírgula setenta e seis passagens por intervalo. Para o limiar de cinquenta por cento, o excesso começa acima de aproximadamente quarenta e um vírgula trinta e oito passagens. Em um exemplo ilustrativo com quarenta e cinco passagens projetadas, a célula contribui três vírgula sessenta e dois para a soma do excesso. Depois de cada atribuição validada, o coordenador atualiza as contagens projetadas nos trechos e intervalos afetados. A duração estimada dos trechos e o conjunto de candidatas permanecem os da rodada em curso.
+
+Suponha que uma troca retire uma passagem dessa célula e a acrescente a um trecho com margem no intervalo de chegada. O alívio calculado é de uma unidade. Se o trecho receptor ganhar uma unidade de excesso, os dois efeitos se compensam e a troca perde o benefício necessário à atribuição. O mesmo raciocínio se aplica quando as alternativas passam pelo mesmo trecho em horários distintos, pois a projeção associa cada passagem ao seu intervalo.
+
+Seleção das trocas e regra de prioridade.
+
+Para cada alternativa admissível, calcula-se a diferença de carga entre a rota candidata e a rota atual. A diferença subtrai as saídas previstas da rota anterior e acrescenta as da nova rota. O benefício de uma troca é a redução líquida do excesso projetado nas células afetadas. Se a troca cria excesso em outro trecho, esse aumento entra no cálculo. A busca só considera trocas com benefício positivo.
+
+No modo sem prioridade, a escolha maximiza o alívio calculado. O menor custo estimado resolve o primeiro empate. Os identificadores do veículo e da rota dão uma ordenação determinística aos demais empates. No modo com prioridade, a busca considera as alternativas que alcançam pelo menos noventa e cinco por cento do maior benefício disponível naquele passo. Dentro desse conjunto, seleciona-se primeiro o menor saldo. Benefício, custo e identificadores permanecem como critérios subsequentes.
+
+O coordenador aplica a rota pela interface do Sumo, consulta o caminho efetivamente aceito e verifica sua conectividade. A previsão de carga é atualizada somente após a validação. As demais opções são então reavaliadas sobre a nova carga. O conjunto de opções vem da previsão inicial da rodada, e a busca recalcula o benefício das trocas sobre as cargas intermediárias. Essa estratégia permite encadear decisões locais dentro da rodada até que se esgotem as trocas com benefício positivo.
+
+Limites da busca por trocas.
+
+A busca escolhe uma troca por vez e usa o alívio líquido calculado para ordenar as opções restantes. Como uma troca altera as contagens em vários trechos, a melhor opção antes de uma atribuição pode perder benefício depois dela. O coordenador recalcula essa ordem, mas mantém as candidatas construídas no início da rodada. Veículos cuja rota inicial não passava por um gargalo entram na previsão de tráfego, embora suas candidatas de desvio sejam avaliadas apenas se o procedimento voltar a selecioná-los em outra rodada.
+
+O conjunto de caminhos também delimita o resultado da busca. O Dijkstra permite encontrar o caminho de menor tempo para um veículo dentro das conexões admissíveis consideradas, com uma segunda busca que exclui o gargalo escolhido. Essa etapa fornece opções ao coordenador. A seleção sucessiva entre essas opções é uma heurística de atribuição coletiva, pois as escolhas anteriores mudam a carga que serve de base às seguintes.
+
+Considere, como exemplo, duas trocas que aliviam vinte e dezenove unidades de excesso previsto. Com a tolerância do lote urbano, a segunda atende ao mínimo de noventa e cinco por cento do melhor benefício. Caso o veículo da primeira tenha saldo maior, a regra pode escolher a segunda. Se o alívio da segunda cair para dezoito unidades após uma troca anterior e a primeira continuar com vinte, ela fica fora do conjunto para o qual o coordenador consulta a prioridade. O exemplo descreve uma escolha local e ajuda a interpretar o efeito da tolerância.
+
+Confirmação e movimentação do saldo.
+
+Após aplicar uma rota, o coordenador identifica o último trecho divergente em relação ao caminho anterior. Nos passos seguintes, ele acompanha a rota aplicada. Confirma o desvio quando o veículo passa pelo ponto de confirmação ou chega ao destino, desde que o acompanhamento não tenha sido cancelado. Mudanças de rota, indisponibilidade do veículo e teletransportes que acionam o cancelamento ficam registrados. Um desvio pendente bloqueia nova atribuição ao mesmo veículo até que haja confirmação ou cancelamento.
+
+Um desvio confirmado com custo positivo gera um crédito. O crédito é unitário mesmo quando os custos estimados de dois desvios diferem. Os dois modos coordenados contabilizam as concessões. O modo com prioridade debita um crédito, limitado ao saldo disponível, quando a regra muda a escolha de referência e o veículo poupado termina a rodada sem receber outro desvio. A prioridade atua dentro da faixa de benefício especificada. Essa condição vincula o uso de saldo às alternativas que ainda oferecem alívio próximo ao máximo encontrado.
+
+A atribuição registra a rota, o custo e o ponto de confirmação. A confirmação atualiza a contagem e o custo confirmado. O cancelamento encerra a pendência. O uso de prioridade reduz o saldo do veículo poupado.
+
+O saldo pertence à identidade. Os acumuladores de custo ficam associados à viagem em execução. Essa distinção permite que a rede reduzida reutilize o saldo entre viagens e que o relatório urbano mantenha as métricas relativas ao veículo que recebeu a atribuição.
+
+Atribuição, confirmação e custo.
+
+A confirmação é vinculada à rota que o Sumo aceitou. O coordenador compara os caminhos anterior e atribuído a partir do destino para identificar o sufixo comum. Quando o índice da rota ultrapassa o último trecho divergente, o sistema identifica que o veículo passou pela parte alterada. A chegada também encerra a pendência quando o acompanhamento segue válido. Essa verificação evita conceder um crédito no instante da recomendação, quando a mudança de trajeto ainda pode ser interrompida.
+
+O orçamento da viagem e o saldo operam em momentos diferentes. O orçamento é comprometido quando o Sumo aceita a atribuição, de acordo com a estimativa disponível na decisão. A concessão entra no saldo somente quando o acompanhamento confirma um desvio com custo positivo. Ao fim da rodada, o débito só se aplica a quem foi poupado pela prioridade durante a busca e ficou sem nova atribuição. O diário preserva os eventos separadamente para que essa sequência possa ser reconstruída por identificação e horário.
+
+Scripts e reprodução.
+
+O código e as instruções para obter o cenário estão no repositório do protótipo. A reprodução do lote usa o arquivo de dependências travadas do projeto. O pacote do Rio é obtido no catálogo do Sumo citado na metodologia. Os arquivos da rede e da demanda devem ficar juntos na pasta do cenário, de modo que os caminhos relativos da configuração resolvam a rede, a demanda e os arquivos auxiliares.
+
+Na raiz do repositório, o script configura início em vinte e cinco mil e duzentos segundos, duração de três mil e seiscentos segundos e execução sequencial dos três modos.
+
+A execução compara as mesmas janelas no Sumo. Com a configuração do Rio, o executor lê a semente dois mil cento e trinta e seis do cenário. O script usa Dijkstra, uma thread de rerroteamento, participação de cem por cento, limiar de cinquenta por cento e rodadas a cada trezentos segundos. Para reproduzir o segundo lote, altera-se o limiar de cinquenta para oitenta por cento no script e repete-se o comando. Os valores de horizonte, intervalo, tolerância, concessão e débito são gravados junto com os demais parâmetros.
+
+Fluxo de execução e análise.
+
+O executor acumula as métricas de viagens e fluxo após fechar a simulação. Para comparar o lote, confere-se primeiro a igualdade da janela, da semente e dos parâmetros comuns no arquivo de métricas. Em seguida, as viagens concluídas podem ser pareadas por identificador, as confirmações comparadas em ordem temporal e os eventos de débito associados às decisões da mesma rodada. Essa sequência permite rastrear uma diferença nas métricas agregadas até os veículos ou trechos envolvidos.
+
+A chave usada para reunir os registros depende da análise. O modo e a pasta de execução identificam a política e os parâmetros aplicados. Dentro de uma execução, o identificador da viagem vincula o arquivo de viagens aos eventos de rota. A identidade persistente só precisa ser consultada quando várias viagens compartilham um saldo, como ocorre no teste reduzido. As contagens por via usam a combinação de trecho e intervalo, o que permite cruzar o volume observado com a capacidade calculada para a mesma célula.
+
+O relatório de viagens inclui três informações necessárias para repetir a comparação do artigo: o horário de chegada, a duração e o identificador da viagem. O relatório de sobrecarga registra apenas células acima do limiar. Assim, comparar os totais de excesso requer a soma dos registros de cada modo sob o mesmo limite e sobre os intervalos completos da mesma janela. A análise dos créditos usa o diário de decisões para recuperar o instante da concessão e do débito e verificar se os veículos envolvidos ainda estavam ativos no fim da execução.
+
+Cenários experimentais e verificações.
+
+O repositório inclui um teste automatizado da regra de prioridade. A execução do teste requer um ambiente que permita a comunicação tê cê pê local do Tráci. O teste é executado na raiz do projeto.
+
+O teste usa o mapeamento de identidades fornecido junto à configuração da rede reduzida. A verificação compara a sequência de confirmações entre os dois modos, cruza o débito com a identidade poupada e confere a quantidade de desvios concluídos em cada leva. O uso de saldo é interpretado a partir da combinação dos eventos, pois a mesma quantidade total de desvios pode corresponder a distribuições individuais diferentes.
+
+No cenário do Rio, a configuração preserva os pares origem e destino e seleciona a janela diretamente no simulador. A ordem dos modos no script é original, sem créditos e com créditos. O script procura uma pasta de saída com métricas para cada modo antes de produzir os gráficos. O registro de experimentos relaciona os diretórios de execução às configurações e aos valores da tabela experimental. Os dados de entrada do Rio e as saídas geradas ficam fora do controle de versão do repositório. Os comandos permitem obter novas saídas para a mesma configuração. A mesma janela pode ser analisada pelos dados agregados e pela sequência de eventos dos veículos.
+
+O modo original tem diário de decisões vazio porque não instancia o coordenador. A coleta de viagens e fluxo continua ativa. Nos modos coordenados, a saída de cada rodada inclui o número de veículos representados na previsão, as células sobrecarregadas e os casos sem opção admissível. Esses dados permitem distinguir uma rodada com pouca demanda, uma rodada em que há alívio e uma rodada em que parte da previsão permanece acima do limite.
+
+O pareamento entre modos usa a identidade da viagno arquivo de resultados. Como o processamento envolve arquivos xis eme ele grandes no cenário urbano, o executor lê os registros em sequência para calcular o total observado e a duração média. O script de gráficos cruza os modos do lote para representar como o excesso, as viagens em andamento e as decisões se acumulam ao longo do tempo. A inspeção pontual de mudanças de rota usa o diário de decisões, que preserva o instante, a rota anterior, a rota nova e o benefício previsto de cada atribuição.
+
+Resultados, conclusões e trabalhos futuros.
+
+Desempenho coletivo no Rio de Janeiro.
+
+Na rede reduzida, o veículo A confirmou o primeiro desvio no segundo dezenove e usou o crédito no segundo oitenta e um, quando o veículo B recebeu o segundo desvio. No Rio, o estudo compara os três modos das sete horas às oito horas. O excesso soma, por trecho e minuto, as passagens que ultrapassam o limiar do lote.
+
+Com o limiar de cinquenta por cento, o modo original registrou cento e oito mil duzentas e cinquenta e oito chegadas e excesso de trinta e três mil seiscentos e trinta e nove vírgula quarenta e cinco. No modo sem créditos, houve cento e oito mil quinhentas e quatorze chegadas e o excesso foi de quinze mil setecentos e trinta e quatro vírgula quarenta e um. Dos quatorze mil duzentos e trinta e oito desvios atribuídos, quatro mil setecentos e quatorze foram confirmados. No modo com créditos, houve cento e oito mil quinhentas e oitenta e oito chegadas e o excesso foi de dezessete mil oitocentos e cinquenta e um vírgula trinta e um. Dos quinze mil cento e oitenta e nove desvios atribuídos, quatro mil oitocentos e cinquenta e sete foram confirmados. Com o limiar de oitenta por cento, o modo original registrou cento e oito mil duzentas e cinquenta e oito chegadas e excesso de duzentos e doze vírgula setenta e nove. No modo sem créditos, houve cento e oito mil duzentas e noventa e uma chegadas e o excesso foi de cento e noventa e dois vírgula trinta e um. Dos três mil quinhentos e noventa e cinco desvios atribuídos, oitocentos e cinco foram confirmados. No modo com créditos, houve cento e oito mil trezentas e vinte e duas chegadas e o excesso foi de cento e sessenta e um vírgula cinquenta e cinco. Dos três mil quinhentos e dezessete desvios atribuídos, setecentos e setenta e cinco foram confirmados.
+
+Em relação ao original, o excesso caiu cinquenta e três vírgula dois por cento sem créditos e quarenta e seis vírgula nove por cento com créditos a cinquenta por cento. A oitenta por cento, as reduções foram de nove vírgula seis por cento e vinte e quatro vírgula um por cento, respectivamente. A análise por blocos de cinco minutos mostra que a separação entre as curvas a cinquenta por cento se acentua após as sete e meia da manhã. A oitenta por cento, os modos coordenados chegaram a superar o original antes da queda relativa no último bloco.
+
+Como o limiar também define o que conta como excesso, reavaliamos os dois lotes acima de oitenta por cento da capacidade. Ao antecipar a intervenção de oitenta por cento para cinquenta por cento, o excesso caiu de cento e noventa e dois vírgula trinta e um para quarenta e oito vírgula dezessete sem créditos e de cento e sessenta e um vírgula cinquenta e cinco para quarenta e oito vírgula noventa com créditos. Assim, intervir mais cedo conteve melhor as passagens em trechos próximos da capacidade estimada. A demanda foi a mesma nos dois lotes.
+
+O efeito da prioridade dependeu do limiar. A cinquenta por cento, os créditos acrescentaram setenta e quatro chegadas em relação ao modo sem créditos, à custa de dois mil cento e dezesseis vírgula noventa unidades adicionais de excesso pelo critério do lote. A oitenta por cento, houve trinta e uma chegadas a mais e trinta vírgula setenta e seis unidades a menos de excesso.
+
+Efeito individual dos créditos.
+
+A análise individual compara viagens concluídas nos dois modos coordenados. Valores negativos indicam menor distância ou duração com créditos. A mediana de ambas as diferenças foi zero nos dois lotes, mas a dispersão foi maior a cinquenta por cento.
+
+A cinquenta por cento, entre cento e sete mil oitocentas e quarenta e uma viagens pareadas, quatorze tiveram débito antes das oito horas. Nove duraram menos e cinco duraram mais, com redução mediana de vinte e sete segundos no grupo. A oitenta por cento, apenas uma das cento e sete mil oitocentas e noventa viagens pareadas teve débito nesse período e durou setenta segundos a menos. Mudanças no tráfego afetam também quem não usou créditos, o que limita a atribuição dos ganhos individuais à prioridade.
+
+Tempo de execução.
+
+A cinquenta por cento, o modo original levou cinco horas e seis minutos e quarenta e sete segundos, o modo sem créditos levou seis horas e quarenta e um minutos e quarenta e sete segundos e o modo com créditos levou seis horas e quatorze minutos e dezesseis segundos. O tempo total foi de dezoito horas e dois minutos e cinquenta segundos. A oitenta por cento, o modo original levou uma hora e doze minutos e cinquenta e um segundos, o modo sem créditos levou três horas e quarenta e nove minutos e vinte e seis segundos e o modo com créditos levou quatro horas e dezessete minutos e cinquenta e dois segundos. O tempo total foi de nove horas e vinte minutos e nove segundos.
+
+Os modos coordenados exigiram de três horas e quarenta e nove minutos a seis horas e quarenta e dois minutos por hora simulada. Até o modo original, que independe do limiar, variou de uma hora e treze minutos a cinco horas e sete minutos. Com uma execução por condição, a diferença entre lotes não pode ser atribuída apenas ao algoritmo.
+
+Conclusões e trabalhos futuros.
+
+A coordenação antecipada reduziu o excesso próximo da capacidade, mas apenas parte dos veículos que usaram créditos teve viagens mais curtas. Uma janela, uma semente e poucos débitos observáveis limitam a generalização. Novos ensaios devem variar a demanda, a adesão e a semente e acompanhar as viagens além das oito horas.
+
+Para avaliar a distribuição dos benefícios e prejuízos, propõe-se comparar o crédito fixo com créditos proporcionais à duração adicional estimada de cada desvio confirmado. O teste verificará se diminui a distância entre os percentis cinco e noventa e cinco das diferenças de duração das viagens, separando os veículos que usaram créditos.
+
+A execução com créditos a cinquenta por cento registrou quatro milhões duzentas e quarenta e seis mil duzentas e quarenta e oito chamadas bem-sucedidas à função de consulta de rota. Propõe-se medir o tempo gasto nessa função e testar uma abordagem orientada a eventos, acionando a verificação quando o veículo muda de trecho ou de rota. A comparação deve medir chamadas, tempo de relógio e concordância das confirmações sob as mesmas condições de execução.
