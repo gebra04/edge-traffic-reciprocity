@@ -1,0 +1,13 @@
+minuto_final,concessoes_no_intervalo,debitos_na_rodada,rodada_final
+5,0,0,False
+10,0,0,False
+15,0,0,False
+20,0,0,False
+25,8,0,False
+30,36,2,False
+35,145,3,False
+40,333,5,False
+45,610,3,False
+50,777,10,False
+55,900,13,False
+60,1045,15,True

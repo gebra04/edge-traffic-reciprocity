@@ -1,0 +1,50 @@
+{
+  "scenario": "dataset/RIO/meso.sumo.cfg",
+  "mode": "credits",
+  "seed": 2136,
+  "simulator": [
+    22,
+    "SUMO 1.28.0"
+  ],
+  "start_s": 25200.0,
+  "end_s": 28800.0,
+  "active_vehicles": 53198,
+  "occupied_edges": 16385,
+  "native_rerouting_overrides": {
+    "device.rerouting.probability": 0,
+    "device.rerouting.period": 0,
+    "device.rerouting.pre-period": 0,
+    "device.rerouting.explicit": ""
+  },
+  "rounds": 12,
+  "regions": 720,
+  "participant_count": 161520,
+  "route_checks": 842108,
+  "route_overwrites": 0,
+  "assigned": 3517,
+  "confirmed": 775,
+  "assigned_cost_s": 251721.5942516815,
+  "confirmed_cost_s": 24017.624830255074,
+  "parameters": {
+    "seconds": 3600,
+    "routing_algorithm": "dijkstra",
+    "rerouting_threads": 1,
+    "round_seconds": 300,
+    "horizon": 300,
+    "interval": 60,
+    "threshold": 0.8,
+    "headway": 1.45,
+    "participants": 1.0,
+    "max_extra": 600.0,
+    "max_fraction": 0.5,
+    "benefit_tolerance": 0.05,
+    "credit_award": 1,
+    "credit_debit": 1
+  },
+  "completed_trips": 108322,
+  "unfinished_tripinfo": 53198,
+  "mean_completed_duration_s": 495.35950222484814,
+  "total_completed_duration_s": 53658332.0,
+  "observed_excess_vehicles": 161.55172413793045,
+  "observed_intervals": 60
+}
