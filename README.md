@@ -4,14 +4,16 @@ Os veículos são os nós de borda. O coordenador recebe o estado da simulação
 
 ## Instalação e execução
 
-Use Python 3.12 e execute a partir da raiz do repositório. O lock foi verificado no Linux x86-64 com SUMO e TraCI 1.28.0.
+Use Python 3.12 e uv a partir da raiz do repositório. O lock foi verificado no Linux x86-64 com SUMO e TraCI 1.28.0.
 
 ```bash
 uv sync --locked
 uv run --locked src/run.py --help
 ```
 
-Extraia o Rio em `dataset/RIO/`, mantendo `meso.sumo.cfg`, `RIO.net.xml`, `trips24h_smoothed.rou.xml`, `additional.add.xml` e `taz.xml` juntos. Use `--config` para escolher outro cenário. O TraCI usa uma conexão TCP local entre Python e o SUMO. No Rio, o executor usa a semente publicada `2136` e começa em `14400 s` (04h00). A janela padrão dura 600 segundos simulados.
+Baixe o arquivo `sumo_sim_perc_mfd.zip` e extraia a pasta `RIO/` em `dataset/`. Mantenha `meso.sumo.cfg`, `RIO.net.xml`, `trips24h_smoothed.rou.xml`, `additional.add.xml` e `taz.xml` juntos. [Coleção de simulações da ETH Zurich](https://doi.org/10.3929/ethz-b-000584669)
+
+Use `--config` para escolher outro cenário. O TraCI usa uma conexão TCP local entre Python e o SUMO. No Rio, o executor usa a semente publicada `2136` e começa em `14400 s` (04h00). A janela padrão dura 600 segundos simulados.
 
 ```bash
 uv run --locked src/run.py --mode original --seconds 600
